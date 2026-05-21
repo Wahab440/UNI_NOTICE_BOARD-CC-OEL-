@@ -1,0 +1,402 @@
+:root {
+  color: #17201c;
+  background: #f3f5f0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.site-header,
+.board {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: stretch;
+  padding: 24px 0 30px;
+}
+
+.site-header h1,
+.setup-card h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(2.15rem, 5vw, 4.2rem);
+  line-height: 0.95;
+  max-width: 780px;
+}
+
+.site-header p,
+.setup-card p {
+  margin: 0;
+  max-width: 620px;
+  color: #50635c;
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+
+.eyebrow {
+  color: #49695f;
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.auth-card,
+.compose-panel,
+.feed-panel,
+.notice-card,
+.setup-card {
+  background: #ffffff;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  box-shadow: 0 18px 42px rgba(37, 51, 45, 0.08);
+}
+
+.auth-card {
+  padding: 18px;
+}
+
+.auth-card.signed-in {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.auth-card strong {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.auth-tabs,
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-tabs {
+  margin-bottom: 16px;
+}
+
+.auth-tabs button,
+.filter-tabs button {
+  min-height: 38px;
+  border: 1px solid #d4ddd7;
+  border-radius: 999px;
+  background: #f7f9f6;
+  color: #41524c;
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.auth-tabs button.active,
+.filter-tabs button.active {
+  border-color: #155f4e;
+  background: #155f4e;
+  color: #ffffff;
+}
+
+.auth-form,
+.notice-form {
+  display: grid;
+  gap: 14px;
+}
+
+.notice-form {
+  grid-template-columns: minmax(0, 1.4fr) minmax(180px, 0.6fr);
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #384943;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cbd7d0;
+  border-radius: 8px;
+  background: #fbfcfa;
+  color: #17201c;
+  padding: 11px 12px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #155f4e;
+  box-shadow: 0 0 0 3px rgba(21, 95, 78, 0.15);
+}
+
+.primary-button,
+.ghost-button,
+.delete-button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: #155f4e;
+  color: #ffffff;
+}
+
+.primary-button:disabled,
+.delete-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.ghost-button {
+  border: 1px solid #bfd0c7;
+  background: #f8faf7;
+  color: #25413a;
+}
+
+.delete-button {
+  align-self: start;
+  background: #fff0ea;
+  color: #9a3412;
+}
+
+.form-message,
+.empty-state {
+  margin: 14px 0 0;
+  color: #49695f;
+  line-height: 1.5;
+}
+
+.error {
+  color: #b42318;
+}
+
+.board {
+  display: grid;
+  gap: 22px;
+}
+
+.compose-panel,
+.feed-panel {
+  padding: 22px;
+}
+
+.compose-panel h2,
+.feed-panel h2 {
+  margin: 4px 0 0;
+  font-size: 1.35rem;
+}
+
+.compose-panel > div,
+.feed-header {
+  margin-bottom: 18px;
+}
+
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+.feed-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.notice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.notice-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.notice-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice-card time {
+  color: #66766f;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 0 10px;
+  background: #eef4f1;
+  color: #155f4e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.category-pill.urgent {
+  background: #fff0ea;
+  color: #9a3412;
+}
+
+.category-pill.academic {
+  background: #edf4ff;
+  color: #1d4f91;
+}
+
+.category-pill.events {
+  background: #f7f0ff;
+  color: #6a3dad;
+}
+
+.category-pill.clubs {
+  background: #fff7df;
+  color: #835800;
+}
+
+.category-pill.deadlines {
+  background: #ffeef3;
+  color: #a31945;
+}
+
+.notice-card h3 {
+  margin: 0;
+  color: #14211d;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.notice-card p {
+  flex: 1;
+  margin: 0;
+  color: #53645f;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.setup-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.setup-card {
+  width: min(680px, 100%);
+  padding: 28px;
+}
+
+.setup-card pre {
+  overflow: auto;
+  margin: 20px 0 0;
+  border-radius: 8px;
+  background: #15211d;
+  color: #f3f8f5;
+  padding: 16px;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    padding: 20px;
+  }
+
+  .site-header,
+  .notice-form,
+  .feed-header {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    display: grid;
+  }
+
+  .feed-header {
+    display: grid;
+  }
+
+  .notice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .site-header h1,
+  .setup-card h1 {
+    font-size: 2.35rem;
+  }
+
+  .auth-card.signed-in,
+  .notice-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compose-panel,
+  .feed-panel,
+  .auth-card {
+    padding: 16px;
+  }
+}
